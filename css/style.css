@@ -1,0 +1,314 @@
+/* ========== 全局 ========== */
+:root {
+  --text: #333;
+  --text-h: #111;
+  --bg: #fff;
+  --border: #e0e0e0;
+  --accent: #4caf50;
+  --accent-hover: #45a049;
+  --danger: #f44336;
+  --info: #2196f3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ========== 主页 ========== */
+.app {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app h1 {
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--text-h);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.input-area {
+  margin-top: 40px;
+}
+
+#textInput {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#textInput:focus {
+  border-color: var(--accent);
+}
+
+.open-handwrite-btn,
+#openHandwriteBtn {
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.open-handwrite-btn:hover,
+#openHandwriteBtn:hover {
+  background: var(--accent-hover);
+}
+
+/* ========== 手写板 Overlay ========== */
+.handwriting-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(8px);
+}
+
+.handwriting-overlay.hidden {
+  display: none;
+}
+
+.writing-area {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  width: 90vw;
+  max-width: 1200px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ========== 工具栏 ========== */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tool-btn {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+  background: #eee;
+  color: var(--text);
+}
+
+.tool-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tool-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save-btn {
+  background: var(--accent);
+  color: white;
+  font-size: 20px;
+  padding: 12px 32px;
+}
+
+.insert-btn {
+  background: var(--info);
+  color: white;
+}
+
+.close-btn {
+  background: var(--danger);
+  color: white;
+}
+
+/* ========== 画板 ========== */
+.canvas-wrapper {
+  position: relative;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  margin-bottom: 20px;
+}
+
+#signatureCanvas {
+  display: block;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cline x1='12' y1='0' x2='12' y2='24' stroke='white' stroke-width='3'/%3E%3Cline x1='0' y1='12' x2='24' y2='12' stroke='white' stroke-width='3'/%3E%3Cline x1='12' y1='2' x2='12' y2='22' stroke='black' stroke-width='1.5'/%3E%3Cline x1='2' y1='12' x2='22' y2='12' stroke='black' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='1' fill='black'/%3E%3C/svg%3E") 12 12, crosshair;
+  background: white;
+  touch-action: none;
+  border-radius: 12px;
+}
+
+/* ========== 结果预览 ========== */
+.result-preview {
+  background: #f5f5f5;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.result-preview.hidden {
+  display: none;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.result-header-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.result-text {
+  padding: 16px;
+  background: white;
+  border-radius: 12px;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+.result-text img.preview-img {
+  max-width: 100%;
+  max-height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* 识别结果文字 */
+.recognized-text {
+  font-size: 24px;
+  word-break: break-all;
+  color: var(--text-h);
+}
+
+.time-info {
+  font-size: 13px;
+  color: #999;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+.no-result {
+  font-size: 16px;
+  color: #999;
+  text-align: center;
+  padding: 12px;
+}
+
+/* 识别中 spinner */
+.recognizing-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e0e0e0;
+  border-top: 3px solid var(--info);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.recognizing-text {
+  font-size: 18px;
+  color: var(--info);
+  vertical-align: middle;
+}
+
+/* 按钮 */
+.edit-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ff9800;
+  color: white;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.edit-btn:hover {
+  background: #f57c00;
+}
+
+.clear-result {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .app {
+    padding: 20px;
+  }
+
+  .app h1 {
+    font-size: 24px;
+  }
+
+  .writing-area {
+    width: 95vw;
+    padding: 16px;
+  }
+
+  .tool-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .save-btn {
+    font-size: 16px;
+    padding: 8px 24px;
+  }
+
+  .recognized-text {
+    font-size: 18px;
+  }
+}

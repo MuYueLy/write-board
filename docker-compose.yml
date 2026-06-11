@@ -1,0 +1,29 @@
+# =============================================================
+# docker-compose.yml — write-board-js
+# =============================================================
+# 使用方式（在项目根目录执行）：
+#
+#   首次构建并启动：
+#     docker compose up -d
+#
+#   查看日志：
+#     docker compose logs -f
+#
+#   重启服务（代码修改后需要重新构建镜像）：
+#     docker compose up -d --build
+#
+#   停止并删除容器：
+#     docker compose down
+#
+#   浏览器访问 http://localhost:8000
+# =============================================================
+
+services:
+  write-board:
+    build: .
+    container_name: write-board
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # OCR 模型已在镜像构建阶段预置，不要再挂载 /root/.paddlex，
+    # 否则空 volume 会覆盖镜像内置模型，导致首次启动重新下载。

@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local tooling / generated state
+.codegraph/
+.reasonix/
+__pycache__/
+
+# Runtime debug artifacts
+debug_ocr_input.png
+99_final_result.png
+temp_*.png

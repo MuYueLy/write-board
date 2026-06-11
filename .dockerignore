@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv
+.venv/
+
+# Git / IDE
+.git/
+.gitignore
+.codegraph/
+.reasonix/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker (不要包含自己的 Dockerfile 产物)
+99_final_result.png
+temp_*.png
